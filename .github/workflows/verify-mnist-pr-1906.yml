@@ -1,0 +1,14 @@
+name: Verify CPQCTorchkit MNIST PR 1906
+
+on:
+  push:
+    branches: [ci/mnist-pr-1906-20261128]
+
+permissions:
+  contents: read
+
+jobs:
+  original-ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      scope: default
