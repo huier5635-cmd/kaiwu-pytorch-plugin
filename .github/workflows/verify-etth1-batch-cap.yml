@@ -1,0 +1,14 @@
+name: Verify the ETTh1 training batch limit
+
+on:
+  push:
+    branches: [ci/etth1-batch-cap-20261129]
+
+permissions:
+  contents: read
+
+jobs:
+  original-ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      scope: default

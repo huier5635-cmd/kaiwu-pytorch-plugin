@@ -11,6 +11,7 @@ The script keeps only the smallest useful training path:
 from __future__ import annotations
 
 import argparse
+from itertools import islice
 from pathlib import Path
 import time
 
@@ -37,7 +38,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-train-batches", type=int, default=60)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=0)
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.epochs <= 0:
+        parser.error("--epochs must be a positive integer")
+    if args.max_train_batches <= 0:
+        parser.error("--max-train-batches must be a positive integer")
+    return args
 
 
 def main() -> None:
@@ -52,9 +58,7 @@ def main() -> None:
     for epoch in range(1, args.epochs + 1):
         model.train()
         start, losses = time.perf_counter(), []
-        for batch, (history, target) in enumerate(loaders["train"]):
-            if batch >= args.max_train_batches:
-                break
+        for history, target in islice(loaders["train"], args.max_train_batches):
             loss = torch.nn.functional.mse_loss(model(history), target)
             optimizer.zero_grad()
             loss.backward()
