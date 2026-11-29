@@ -38,7 +38,9 @@ def get_full_pipeline(config):
     qvae_transformer = PipelineTransformer(config)
 
     # Create MLPClassifier (using config.classifier_kwargs if present)
-    classifier_kwargs = getattr(config, 'classifier_kwargs', {})
+    classifier_kwargs = dict(getattr(config, 'classifier_kwargs', {}))
+    if not config.use_cuda:
+        classifier_kwargs.setdefault("device", torch.device("cpu"))
     clf = MLPClassifier(save_path=config.output_dir, **classifier_kwargs)
     return Pipeline([('qvae', qvae_transformer), ('classifier', clf)])
 

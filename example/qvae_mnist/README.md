@@ -83,6 +83,11 @@ Run the notebooks from inside `example/qvae_mnist/` (they import the local
 
 ### Option B: Command Line
 
+Without `--use-cuda`, both the Q-VAE trainer and the pipeline's MLP
+classifier run on CPU. With `--use-cuda`, both use CUDA when available and
+fall back to CPU otherwise. Python callers can override the classifier's
+device explicitly with `classifier_kwargs["device"]`.
+
 ```bash
 python run_pipeline.py \
   --model-type QVAE \
