@@ -1,0 +1,14 @@
+name: Verify MNIST checkpoint device mapping in default CI
+
+on:
+  push:
+    branches: [ci/mnist-checkpoint-default-20261129]
+
+permissions:
+  contents: read
+
+jobs:
+  original-ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      scope: default
