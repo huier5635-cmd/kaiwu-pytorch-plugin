@@ -1,0 +1,14 @@
+name: Verify ETTh1 capped reads and weighted MSE
+
+on:
+  push:
+    branches: [ci/etth1-mse-batch-cap-20261129]
+
+permissions:
+  contents: read
+
+jobs:
+  original-ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      scope: default
