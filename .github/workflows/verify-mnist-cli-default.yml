@@ -1,0 +1,14 @@
+name: Verify CPQCTorchkit MNIST CLI tests in default CI
+
+on:
+  push:
+    branches: [ci/mnist-cli-default-20261129]
+
+permissions:
+  contents: read
+
+jobs:
+  original-ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      scope: default
